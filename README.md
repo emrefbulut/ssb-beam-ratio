@@ -51,7 +51,7 @@ python evaluate.py --data . --truth 085121=20,085840=20.08,090025=10.0 nefes_vf_
 
 ### Main results
 
-- In the empty room, the phase spread of a single beam was 2.87 rad (random) and of the beam ratio 0.24 to 0.65 rad.
+- In the empty room (9 VF records), the phase spread of a single beam was 2.83 rad (random) and of the beam ratio 0.69 rad on average (x5.0; 0.24 rad on 20 Nov Türk Telekom).
 - Vodafone PCI 606, 607 and 608 are three sectors of the same site. Sector 608 uses SSB 0, 2, 3, 6, 7 and sector 607 uses SSB 4, 5.
 - Slow, deep breathing at 10 breaths/min and 30 cm was detected: estimate 10.1, phone accelerometer 10.0, z = 4.9. With only single-beam amplitudes z = 1.6 (no detection), with only ratios z = 6.0.
 - Faster breathing, normal breathing at 50 cm and a sleeping person were not detected (SNR 2 to 4 dB).
@@ -95,7 +95,7 @@ pip install -r requirements.txt
 
 ### Ana sonuçlar
 
-- Boş odada tek ışın fazının sapması 2.87 rad (rastgele), ışın oranında 0.24 ile 0.65 rad.
+- Boş odada (9 VF kaydı) tek ışın fazının sapması 2.83 rad (rastgele), ışın oranında ortalama 0.69 rad (x5.0; 20 Kasım Türk Telekom kaydında 0.24 rad).
 - Vodafone PCI 606, 607 ve 608 aynı sitenin üç sektörü. 608 sektörü SSB 0, 2, 3, 6, 7; 607 sektörü SSB 4, 5 kullanıyor.
 - 30 cm'de, 10 nefes/dk yavaş ve derin nefes tespit edildi: tahmin 10.1, telefon ivmeölçeri 10.0, z = 4.9. Sadece tek ışın genliğiyle z = 1.6 (tespit yok), sadece oranla z = 6.0.
 - Daha hızlı nefes, 50 cm'de normal nefes ve uyuyan kişi tespit edilemedi (SNR 2 ile 4 dB).

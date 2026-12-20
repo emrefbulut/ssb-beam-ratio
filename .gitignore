@@ -1,0 +1,10 @@
+# Veri ve gecici dosyalar repoya girmesin
+*.npy
+*.npz
+*.xlsx
+*.txt
+!requirements.txt
+__pycache__/
+*.pyc
+.vscode/
+.idea/

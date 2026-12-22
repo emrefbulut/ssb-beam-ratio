@@ -33,7 +33,11 @@ The measurement data (`.npy`, `.npz`) is not in the repository because of its si
 | `beam_pattern.py` | Plots the beam pattern as the DTFT of the weights and compares it with measured beam powers. |
 | `known_freq.py` | Known-frequency test: power share at the metronome rate, compared with records without breathing. |
 | `evaluate.py` | Evaluates metronome and position records: z-score, detection, rate error, blind-spot percentage; compares the ratio with single-beam amplitude. |
-| `report_figs.py` | Produces the figures of the report. |
+| `report_figs.py`, `rapor_sekil_2_3.py` | Produce figures of the report. |
+| `a1_phase_stats.py` | Phase spread in the two cafes and the dormitory room. |
+| `a2_idft_pdp.py` | Impulse response (power delay profile) from the IDFT of the channel. |
+| `a3_lms_analysis.py` | LMS static-channel tracking and NLMS beam combining. |
+| `b3_analiz.py` | Analysis of the 22 December records: detection test, phone reference, position sweep. Results in `b3_sonuclar.csv`. |
 
 Example commands:
 
@@ -53,8 +57,11 @@ python evaluate.py --data . --truth 085121=20,085840=20.08,090025=10.0 nefes_vf_
 
 - In the empty room (9 VF records), the phase spread of a single beam was 2.83 rad (random) and of the beam ratio 0.69 rad on average (x5.0; 0.24 rad on 20 Nov Türk Telekom).
 - Vodafone PCI 606, 607 and 608 are three sectors of the same site. Sector 608 uses SSB 0, 2, 3, 6, 7 and sector 607 uses SSB 4, 5.
-- Slow, deep breathing at 10 breaths/min and 30 cm was detected: estimate 10.1, phone accelerometer 10.0, z = 4.9. With only single-beam amplitudes z = 1.6 (no detection), with only ratios z = 6.0.
-- Faster breathing, normal breathing at 50 cm and a sleeping person were not detected (SNR 2 to 4 dB).
+- Room with good signal (strongest beam 11 to 15 dB SNR, 22 December): deep metronome breathing at 30 cm was detected in 7 of 7 records (10, 15, 20 breaths/min). Largest error against the phone: 0.3 breaths/min.
+- Room with weak signal (0.4 to 3.3 dB, 19 December): 1 of 4 metronome records was detected. A sleeping person was not detected.
+- Position sweep at 10 breaths/min: detected in front and behind at 30 cm; not detected at the left and right side, at 60 cm and at 1 m (4 of 6 positions blind, one record each).
+- Single-beam amplitude alone also detected the 7 records, with a lower mean z (5.4 against 8.9 for the ratios). In the weak-signal record only the ratios detected it (z = 6.0 against 1.6). The ratio did not remove the blind positions.
+- All breathing records are deep breathing of one person. Normal breathing was not shown to work.
 
 ### Use of AI
 
@@ -89,7 +96,11 @@ pip install -r requirements.txt
 | `beam_pattern.py` | Işın desenini ağırlıkların DTFT'si olarak çizer, ölçülen ışın güçleriyle karşılaştırır. |
 | `known_freq.py` | Bilinen frekans testi: metronom hızındaki güç payı, nefes olmayan kayıtlarla karşılaştırılır. |
 | `evaluate.py` | Metronom ve konum kayıtlarını değerlendirir: z skoru, tespit, hız hatası, kör nokta yüzdesi; oran ile tek ışın genliğini karşılaştırır. |
-| `report_figs.py` | Rapordaki şekilleri üretir. |
+| `report_figs.py`, `rapor_sekil_2_3.py` | Rapordaki şekilleri üretir. |
+| `a1_phase_stats.py` | İki kafe ve yurt odasındaki faz sapması. |
+| `a2_idft_pdp.py` | Kanalın IDFT'sinden dürtü yanıtı (gecikme profili). |
+| `a3_lms_analysis.py` | LMS ile statik kanal takibi ve NLMS ile ışın birleştirme. |
+| `b3_analiz.py` | 22 Aralık kayıtlarının analizi: tespit testi, telefon referansı, konum taraması. Sonuçlar `b3_sonuclar.csv` içinde. |
 
 Örnek komutlar yukarıdaki İngilizce bölümde. `known_freq.py` ve `report_figs.py` veri klasörünü `PLUTO_DATA` ortam değişkeninden okur. Verilmezse bulundukları klasöre bakar.
 
@@ -97,8 +108,11 @@ pip install -r requirements.txt
 
 - Boş odada (9 VF kaydı) tek ışın fazının sapması 2.83 rad (rastgele), ışın oranında ortalama 0.69 rad (x5.0; 20 Kasım Türk Telekom kaydında 0.24 rad).
 - Vodafone PCI 606, 607 ve 608 aynı sitenin üç sektörü. 608 sektörü SSB 0, 2, 3, 6, 7; 607 sektörü SSB 4, 5 kullanıyor.
-- 30 cm'de, 10 nefes/dk yavaş ve derin nefes tespit edildi: tahmin 10.1, telefon ivmeölçeri 10.0, z = 4.9. Sadece tek ışın genliğiyle z = 1.6 (tespit yok), sadece oranla z = 6.0.
-- Daha hızlı nefes, 50 cm'de normal nefes ve uyuyan kişi tespit edilemedi (SNR 2 ile 4 dB).
+- Sinyali iyi olan oda (en güçlü ışın 11-15 dB SNR, 22 Aralık): 30 cm'de metronomla derin nefes 7 kaydın 7'sinde tespit edildi (10, 15, 20 nefes/dk). Telefona göre en büyük hata 0.3 nefes/dk.
+- Sinyali zayıf olan oda (0.4-3.3 dB, 19 Aralık): 4 metronom kaydının 1'i tespit edildi. Uyuyan kişi tespit edilmedi.
+- 10 nefes/dk ile konum taraması: önde ve arkada 30 cm'de tespit edildi; solda, sağda, 60 cm'de ve 1 m'de edilmedi (6 konumun 4'ü kör, her konumda tek kayıt).
+- Sadece tek ışın genliği de 7 kaydı tespit etti, ama ortalama z daha düşük (5.4, oranlarda 8.9). Zayıf sinyalli kayıtta sadece oranlar tespit etti (z = 6.0, genlikte 1.6). Oran kör konumları ortadan kaldırmadı.
+- Bütün nefes kayıtları tek kişinin derin nefesi. Normal nefeste çalıştığı gösterilmedi.
 
 ### Yapay zekâ kullanımı
 

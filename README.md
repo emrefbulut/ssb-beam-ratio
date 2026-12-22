@@ -55,7 +55,7 @@ python evaluate.py --data . --truth 085121=20,085840=20.08,090025=10.0 nefes_vf_
 
 ### Main results
 
-- In the empty room (9 VF records), the phase spread of a single beam was 2.83 rad (random) and of the beam ratio 0.69 rad on average (x5.0; 0.24 rad on 20 Nov Türk Telekom).
+- In the empty room (9 VF records), the phase spread of a single beam was 2.83 rad (random) and of the beam ratio 0.69 rad on average.
 - Vodafone PCI 606, 607 and 608 are three sectors of the same site. Sector 608 uses SSB 0, 2, 3, 6, 7 and sector 607 uses SSB 4, 5.
 - Room with good signal (strongest beam 11 to 15 dB SNR, 22 December): deep metronome breathing at 30 cm was detected in 7 of 7 records (10, 15, 20 breaths/min). Largest error against the phone: 0.3 breaths/min.
 - Room with weak signal (0.4 to 3.3 dB, 19 December): 1 of 4 metronome records was detected. A sleeping person was not detected.
@@ -65,7 +65,7 @@ python evaluate.py --data . --truth 085121=20,085840=20.08,090025=10.0 nefes_vf_
 
 ### Use of AI
 
-I used an AI assistant for parts of the code and the analysis. I checked all the steps and I understand what they do.
+I used AI tools for the code and the analysis. I did all the measurements myself.
 
 ---
 
@@ -106,7 +106,7 @@ pip install -r requirements.txt
 
 ### Ana sonuçlar
 
-- Boş odada (9 VF kaydı) tek ışın fazının sapması 2.83 rad (rastgele), ışın oranında ortalama 0.69 rad (x5.0; 20 Kasım Türk Telekom kaydında 0.24 rad).
+- Boş odada (9 VF kaydı) tek ışın fazının sapması 2.83 rad (rastgele), ışın oranında ortalama 0.69 rad.
 - Vodafone PCI 606, 607 ve 608 aynı sitenin üç sektörü. 608 sektörü SSB 0, 2, 3, 6, 7; 607 sektörü SSB 4, 5 kullanıyor.
 - Sinyali iyi olan oda (en güçlü ışın 11-15 dB SNR, 22 Aralık): 30 cm'de metronomla derin nefes 7 kaydın 7'sinde tespit edildi (10, 15, 20 nefes/dk). Telefona göre en büyük hata 0.3 nefes/dk.
 - Sinyali zayıf olan oda (0.4-3.3 dB, 19 Aralık): 4 metronom kaydının 1'i tespit edildi. Uyuyan kişi tespit edilmedi.
@@ -116,4 +116,4 @@ pip install -r requirements.txt
 
 ### Yapay zekâ kullanımı
 
-Kodun ve analizin bir kısmında yapay zekâ asistanı kullandım. Bütün adımları kontrol ettim ve ne yaptıklarını biliyorum.
+Kodda ve analizde yapay zekâ araçları kullandım. Bütün ölçümleri kendim yaptım.
